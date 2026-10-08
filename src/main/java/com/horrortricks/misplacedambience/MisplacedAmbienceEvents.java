@@ -42,7 +42,7 @@ import org.slf4j.Logger;
 
 @EventBusSubscriber(modid = "misplacedambience")
 public final class MisplacedAmbienceEvents {
-   private static final int DEBUG_COMMAND_PERMISSION_LEVEL = 0;
+   private static final int DEBUG_COMMAND_PERMISSION_LEVEL = 2;
    private static final int SEARCH_ABOVE = 2;
    private static final int SEARCH_BELOW = 8;
    private static final int SURVEY_VERTICAL_RANGE = 6;
@@ -78,7 +78,7 @@ public final class MisplacedAmbienceEvents {
 
    private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
       dispatcher.register(
-         (LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("misplacedambience").requires(source -> source.hasPermission(0)))
+         (LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("misplacedambience").requires(source -> source.hasPermission(DEBUG_COMMAND_PERMISSION_LEVEL)))
             .then(
                ((LiteralArgumentBuilder)Commands.literal("trigger").executes(context -> triggerNow((CommandSourceStack)context.getSource(), null)))
                   .then(Commands.argument("sound", StringArgumentType.word()).suggests((context, builder) -> {
@@ -130,8 +130,13 @@ public final class MisplacedAmbienceEvents {
    private static void scheduleNext(UUID id, long gameTime, RandomSource random) {
       int min = (Integer)MisplacedAmbienceConfig.MIN_INTERVAL_TICKS.get();
       int max = Math.max(min, (Integer)MisplacedAmbienceConfig.MAX_INTERVAL_TICKS.get());
-      int delay = min + random.nextInt(max - min + 1);
+      int delay = randomInclusive(random, min, max);
       NEXT_TRIGGER_GAME_TIME.put(id, gameTime + delay);
+   }
+
+   private static int randomInclusive(RandomSource random, int min, int max) {
+      long range = (long)max - min + 1L;
+      return min + (int)Math.floorMod(random.nextLong(), range);
    }
 
    private static boolean triggerAmbience(ServerLevel level, ServerPlayer player, @Nullable MisplacedAmbienceSound forcedSound) {
