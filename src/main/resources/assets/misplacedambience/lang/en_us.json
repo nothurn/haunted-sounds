@@ -1,0 +1,11 @@
+{
+  "commands.misplacedambience.noPlayers": "There is no player to do this to.",
+  "commands.misplacedambience.openDoor.started": "The door at %s %s %s is open now. It closes once somebody has seen it and looks away.",
+  "commands.misplacedambience.openDoor.failed": "Near %s there is no closed wooden door that is out of sight, without redstone and away from monsters and animals.",
+  "commands.misplacedambience.echo.started": "%s hears %s of their own sounds again, from %s %s %s.",
+  "commands.misplacedambience.echo.failed": "%s has not made enough sounds in this dimension yet.",
+  "commands.misplacedambience.silence.started": "%s hears nothing for about ten seconds, then one sound.",
+  "commands.misplacedambience.silence.failed": "%s does not have Haunted Sounds installed, so nothing can go quiet there.",
+  "commands.misplacedambience.someoneHome.started": "Somebody is in the house of %s. Opening a door ends it.",
+  "commands.misplacedambience.someoneHome.failed": "%s has to stand outside, close to the door of their closed and empty house. It needs their bed or spawn point and a chest, barrel or furnace."
+}

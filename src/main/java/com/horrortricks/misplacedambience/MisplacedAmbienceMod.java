@@ -5,6 +5,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig.Type;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import org.slf4j.Logger;
 
 @Mod("misplacedambience")
@@ -13,7 +14,15 @@ public class MisplacedAmbienceMod {
    private static final Logger LOGGER = LogUtils.getLogger();
 
    public MisplacedAmbienceMod(IEventBus modEventBus, ModContainer modContainer) {
+      modEventBus.addListener(MisplacedAmbienceMod::onConfigLoad);
+      modEventBus.addListener(MisplacedAmbienceNetworking::onRegisterPayloadHandlers);
       modContainer.registerConfig(Type.COMMON, MisplacedAmbienceConfig.SPEC);
       LOGGER.info("Misplaced Ambience initialized.");
+   }
+
+   private static void onConfigLoad(ModConfigEvent.Loading event) {
+      if (event.getConfig().getSpec() == MisplacedAmbienceConfig.SPEC) {
+         MisplacedAmbienceConfig.migrateLegacyDefaultsIfNeeded();
+      }
    }
 }

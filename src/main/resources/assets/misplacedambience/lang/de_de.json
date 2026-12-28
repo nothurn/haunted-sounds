@@ -1,0 +1,11 @@
+{
+  "commands.misplacedambience.noPlayers": "Es ist kein Spieler da, bei dem das gehen würde.",
+  "commands.misplacedambience.openDoor.started": "Die Tür bei %s %s %s steht jetzt offen. Sie geht zu, sobald jemand sie gesehen hat und wieder wegschaut.",
+  "commands.misplacedambience.openDoor.failed": "In der Nähe von %s gibt es keine geschlossene Holztür, die niemand sieht, ohne Redstone und ohne Monster oder Tiere daneben.",
+  "commands.misplacedambience.echo.started": "%s hört %s eigene Geräusche noch einmal, von %s %s %s.",
+  "commands.misplacedambience.echo.failed": "%s hat in dieser Dimension noch nicht genug Geräusche gemacht.",
+  "commands.misplacedambience.silence.started": "%s hört etwa zehn Sekunden lang nichts, dann ein einziges Geräusch.",
+  "commands.misplacedambience.silence.failed": "%s hat Haunted Sounds nicht installiert, deshalb kann dort nichts verstummen.",
+  "commands.misplacedambience.someoneHome.started": "Im Haus von %s ist jemand. Sobald eine Tür aufgeht, ist es vorbei.",
+  "commands.misplacedambience.someoneHome.failed": "%s muss draußen nahe an der Tür des eigenen Hauses stehen. Es muss geschlossen und leer sein, mit Bett oder Einstiegspunkt und einer Truhe, einem Fass oder einem Ofen."
+}
